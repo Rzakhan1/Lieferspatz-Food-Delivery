@@ -1,0 +1,77 @@
+
+body {
+    background-color: #f8f9fa;
+}
+
+nav {
+    margin-bottom: 20px;
+}
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #343a40;
+    color: #fff;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #d4edda;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+form#item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+form#item label {
+    width: 30%;
+}
+
+form#item input {
+    width: 65%;
+    margin-bottom: 10px;
+}
+
+form#item button {
+    width: 100%;
+    margin-top: 10px;
+}
+#registerlink {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid #28a745;
+    border-radius: 5px;
+    color: #28a745;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+#registerlink:hover {
+    background-color: #28a745;
+    color: #fff;
+}

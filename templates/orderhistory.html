@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">  
+    <title>home</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/style.css') }}"> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  </head>
+
+  <body>
+    <nav class="navbar  navbar-dark bg-dark">
+        <a href="/" class="navbar-brand" >Lieferspatz</a>
+          <ul class="nav">
+            <div class="container">
+            <div class="d-flex">
+              <div class="ms-auto">
+              <li class="nav-item">
+                  <a class="nav-link" href= {%if restaurant %}"/restaurant"{% else %}"/user"{% endif %}>{{Username}}</a>
+              </li></div>
+              </div>
+            </div>
+          </ul>
+    </nav>
+
+    <table class="table table-hover table-dark">
+      <thead>
+          <tr>
+              <!-- Your Columns HERE -->
+              <th scope="col">Items</th>
+              <th scope="col">Status</th>
+              <th scope="col">Time</th>
+              <th scope="col">Total</th>
+              <th scope="col">Name</th>
+              <th scope="col">Address</th>
+              <th scope="col">Note</th>
+              {%if restaurant %}
+              <th scope="col">delivered</th>
+              <th scope="col">accepted</th>
+              <th scope="col">declined</th>
+              {% endif %}
+          </tr>
+      </thead>
+      <tbody>
+          <!-- Your rows inside the table HERE: -->
+          {% for item in data %}
+              <tr>
+                  <td>{{item[1]}}</td>
+                  <td>{{ item[2] }}</td>
+                  <td>{{ item[3] }}</td>
+                  <td>{{ item[4] }}€</td>
+                  <td>{{ item[7] }}</td>
+                  <td>{{ item[8] }}</td>
+                  <td>{{ item[9] }}</td>
+                  {%if restaurant %}
+                  {%if item[2] == 'accepted'%}<td><button href='#'class="btn btn-danger" onclick="deliveredorder('{{item[0]}}')">delivered</button></td>{% else %} <td>&nbsp;</td>{% endif %}
+                  {%if item[2] == 'new'%}<td><button href='#'class="btn btn-danger" onclick="acceptedorder('{{item[0]}}')">accept</button></td>{% else %} <td>&nbsp;</td>{% endif %}
+                  {%if item[2] == 'new'%}<td><button href='#'class="btn btn-danger" onclick="declinedorder('{{item[0]}}')">decline</button></td>{% else %} <td>&nbsp;</td>{% endif %}
+                  {% endif %}
+              </tr>
+          {% endfor %}
+      </tbody>
+  </table>
+
+  <br></br><br></br>
+  <footer class="bg-dark text-light text-center py-3">
+    {% if not restaurant %}<a href="/restaurantlist">restaurantlist</a>  {% endif %}<a href="/logout"  >Logout</a>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    {%if restaurant %}
+    <script>
+      function autoReload() {
+          location.reload();
+      }
+      setInterval(autoReload, 5000);
+  </script>
+    {% endif %}
+    
+    
+    <script>
+      function deliveredorder(id) {
+    
+        $.ajax({
+          url: '/deliver_order',
+          type: 'POST',
+          data: {'id': id
+                  },
+          success: function(response) {
+            
+            console.log(response);
+            location.reload();
+          },
+          error: function(error) {
+            console.log(error);
+          }
+        });
+      }  </script>
+          <script>
+            function acceptedorder(id) {
+          
+              $.ajax({
+                url: '/accepted_order',
+                type: 'POST',
+                data: {'id': id
+                        },
+                success: function(response) {
+                  
+                  console.log(response);
+                  location.reload();
+                },
+                error: function(error) {
+                  console.log(error);
+                }
+              });
+            }  </script>
+                <script>
+                  function declinedorder(id) {
+                
+                    $.ajax({
+                      url: '/declined_order',
+                      type: 'POST',
+                      data: {'id': id
+                              },
+                      success: function(response) {
+                        
+                        console.log(response);
+                        location.reload();
+                      },
+                      error: function(error) {
+                        console.log(error);
+                      }
+                    });
+                  }  </script>
+  </body>
+</html>

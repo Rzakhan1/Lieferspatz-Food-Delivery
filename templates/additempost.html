@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>home</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/style.css') }}"> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+</head>
+
+  <body>
+    <nav class="navbar  navbar-dark bg-dark">
+        <a href="/" class="navbar-brand" >Lieferspatz</a>
+          <ul class="nav">
+            <div class="container">
+            <div class="d-flex">
+              <div class="ms-auto">
+              <li class="nav-item">
+                  <a class="nav-link" href="/restaurant">{{Username}}</a>
+              </li></div>
+              </div>
+            </div>
+          </ul>
+    </nav>
+    <table class="table table-hover table-dark">
+        <thead>
+            <tr>
+                <!-- Your Columns HERE -->
+                <th scope="col">Name</th>
+                <th scope="col">Description</th>
+                <th scope="col">Price(0.00€)</th>
+                <th scope="col">Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Your rows inside the table HERE: -->
+            {% for item in items %}
+                <tr>
+                    <td>{{ item[0] }}</td>
+                    <td>{{ item[1] }}</td>
+                    <td>{{ item[2] }}</td>
+                    <td><button href='#'class="btn btn-danger" onclick="deleteItem('{{ item[0] }}','{{ resname }}')">Delete</button></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+      </table>
+      <form id="item">
+        <label for="inputField1">Name:</label>
+        <input type="text" id="inputField1" name="inputField1">
+        <label for="inputField2">Description:</label>
+        <input type="text" id="inputField2" name="inputField2">
+        <label for="inputField3">Price(x.xx):</label>
+        <input type="text" id="inputField3" name="inputField3">
+        <button class="btn btn-primary" type="button" id="submitButton">Submit</button>
+      </form>
+      <br></br>
+      <table class="table table-hover table-dark">
+        <thead>
+            <tr>
+                <!-- Your Columns HERE -->
+                <th scope="col">Postcode</th>
+                <th scope="col">Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Your rows inside the table HERE: -->
+            {% for code in postcodes %}
+                <tr>
+                    <td>{{ code }}</td>
+                    <td><button href='#'class="btn btn-danger" onclick="deletepostcode('{{code}}','{{resname}}')">Delete</button></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+      </table>
+      <form id="postcodesss">
+        <label for="inputField1">Postcode(format: xxxxx):</label>
+        <input type="text" id="postcode" name="postcode">
+        <button class="btn btn-primary" type="button" id="submitpost">Submit</button>
+      </form>
+      <br></br><br></br>
+
+      
+      <footer class="bg-dark text-light text-center py-3">
+        <a href="/logout"  >Logout</a>
+      </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script>
+        function deleteItem(item,res ) {
+      
+          $.ajax({
+            url: '/delete_item_res',
+            type: 'POST',
+            data: {'itemname': item
+                    ,'resname': res},
+            success: function(response) {
+              
+              console.log(response);
+              location.reload();
+            },
+            error: function(error) {
+              console.log(error);
+            }
+          });
+        }  </script>
+
+    <script>
+        function deletepostcode(postcode,res) {
+      
+          $.ajax({
+            url: '/delete_postcode',
+            type: 'POST',
+            data: {'postcode': postcode
+                    ,'resname': res},
+            success: function(response) {
+              
+              console.log(response);
+              location.reload();
+            },
+            error: function(error) {
+              console.log(error);
+            }
+          });
+        }  </script>
+    <script>
+
+    $(document).ready(function () {
+      $("#submitButton").click(function () {
+        
+        var inputValue1 = $("#inputField1").val();
+        var inputValue2 = $("#inputField2").val();
+        var inputValue3 = $("#inputField3").val();
+
+        
+        var dataToSend = {
+          Name: inputValue1,
+          Description: inputValue2,
+          Price: inputValue3
+        };
+
+    
+        $.ajax({
+          type: "POST",
+          url: "/add_item",  
+          data: dataToSend,
+          success: function (response) {
+            location.reload();
+            
+          },
+          error: function (error) {
+            console.error("Error sending data:", error);
+          }
+        });
+      });
+    });</script>
+    <script>
+$(document).ready(function () {
+      $("#submitpost").click(function () {
+        
+        var inputValue1 = $("#postcode").val();
+        console.info(inputValue1)
+
+        var dataToSend = {
+          Code: inputValue1,
+        };
+
+        
+        $.ajax({
+          type: "POST",
+          url: "/add_postcode",  
+          data: dataToSend,
+          success: function (response) {
+            location.reload();
+            
+          },
+          error: function (error) {
+            console.error("Error sending data:", error);
+          }
+        });
+      });
+    });</script>
+</body>
+</html>
