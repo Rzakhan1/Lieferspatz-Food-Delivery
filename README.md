@@ -52,4 +52,4 @@ A full-stack food delivery web application inspired by Lieferando. Built as a 3-
 
 - University: University of Duisburg-Essen
 - Degree: Bachelor of Science in Computer Engineering (Software Engineering)
-- Year: 2022
+- Year: 2023
